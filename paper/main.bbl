@@ -1,0 +1,114 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Altschuler and Parrilo(2025{\natexlab{a}})]{ap1}
+Jason~M. Altschuler and Pablo~A. Parrilo.
+\newblock Acceleration by stepsize hedging: Multi-step descent and the {Silver
+  Stepsize Schedule}.
+\newblock \emph{Journal of the ACM}, 72\penalty0 (2):\penalty0 1--38,
+  2025{\natexlab{a}}.
+\newblock \doi{10.1145/3708502}.
+
+\bibitem[Altschuler and Parrilo(2025{\natexlab{b}})]{ap2}
+Jason~M. Altschuler and Pablo~A. Parrilo.
+\newblock Acceleration by stepsize hedging: {Silver Stepsize Schedule} for
+  smooth convex optimization.
+\newblock \emph{Mathematical Programming}, 213\penalty0 (1--2):\penalty0
+  1105--1118, 2025{\natexlab{b}}.
+\newblock \doi{10.1007/s10107-024-02164-2}.
+
+\bibitem[Altschuler and Parrilo(2025{\natexlab{c}})]{apr}
+Jason~M. Altschuler and Pablo~A. Parrilo.
+\newblock Acceleration by random stepsizes: Hedging, equalization, and the
+  arcsine stepsize schedule.
+\newblock \emph{Foundations of Computational Mathematics}, 2025{\natexlab{c}}.
+\newblock In press; arXiv:2412.05790v2.
+
+\bibitem[Divilkovskiy(2026)]{divilkovskiy26}
+Maxim Divilkovskiy.
+\newblock Adaptive gradient descent breaks the silver rate.
+\newblock \emph{arXiv preprint arXiv:2612.38130}, December 2026.
+\newblock URL \url{https://arxiv.org/abs/2612.38130}.
+
+\bibitem[Drori and Teboulle(2014)]{dt}
+Yoel Drori and Marc Teboulle.
+\newblock Performance of first-order methods for smooth convex minimization: A
+  novel approach.
+\newblock \emph{Mathematical Programming}, 145\penalty0 (1--2):\penalty0
+  451--482, 2014.
+\newblock \doi{10.1007/s10107-013-0653-0}.
+
+\bibitem[Grimmer(2024)]{grimmer23}
+Benjamin Grimmer.
+\newblock Provably faster gradient descent via long steps.
+\newblock \emph{SIAM Journal on Optimization}, 34\penalty0 (3):\penalty0
+  2588--2608, 2024.
+\newblock \doi{10.1137/23M1588408}.
+
+\bibitem[Grimmer et~al.(2023)Grimmer, Shu, and Wang]{gswlong}
+Benjamin Grimmer, Kevin Shu, and Alex~L. Wang.
+\newblock Accelerated gradient descent via long steps.
+\newblock \emph{arXiv preprint arXiv:2309.09961v2}, 2023.
+
+\bibitem[Grimmer et~al.(2025{\natexlab{a}})Grimmer, Shu, and Wang]{gsw}
+Benjamin Grimmer, Kevin Shu, and Alex~L. Wang.
+\newblock Composing optimized stepsize schedules for gradient descent.
+\newblock \emph{Mathematics of Operations Research}, 2025{\natexlab{a}}.
+\newblock In press; arXiv:2410.16249v2.
+
+\bibitem[Grimmer et~al.(2025{\natexlab{b}})Grimmer, Shu, and Wang]{gswgap}
+Benjamin Grimmer, Kevin Shu, and Alex~L. Wang.
+\newblock Accelerated objective gap and gradient norm convergence for gradient
+  descent via long steps.
+\newblock \emph{INFORMS Journal on Optimization}, 7\penalty0 (2):\penalty0
+  156--169, 2025{\natexlab{b}}.
+\newblock \doi{10.1287/ijoo.2024.0057}.
+
+\bibitem[Jeong and Hong(2026)]{jh}
+Yechan Jeong and Youngjoon Hong.
+\newblock Silver rate is sharp for gradient descent.
+\newblock \emph{arXiv preprint arXiv:2611.30100v2}, 2026.
+
+\bibitem[Jung et~al.(2026)Jung, Cho, and Yun]{jcy}
+Minhak Jung, Hanseul Cho, and Chulhee Yun.
+\newblock Stronger lower bounds for (non-)anytime acceleration of gradient
+  descent.
+\newblock \emph{arXiv preprint arXiv:2609.04032v2}, 2026.
+
+\bibitem[Ma and Chen(2026)]{mc}
+Jun Ma and Yuxin Chen.
+\newblock A lower bound for stepsize-based acceleration of gradient descent.
+\newblock \emph{arXiv preprint arXiv:2608.10418v1}, 2026.
+
+\bibitem[Nesterov(1983)]{nesterov83}
+Yu.~E. Nesterov.
+\newblock A method of solving a convex programming problem with convergence
+  rate {$O(1/k^2)$}.
+\newblock \emph{Doklady Akademii Nauk SSSR}, 269\penalty0 (3):\penalty0
+  543--547, 1983.
+
+\bibitem[Taylor et~al.(2017)Taylor, Hendrickx, and Glineur]{thg}
+Adrien~B. Taylor, Julien~M. Hendrickx, and Fran{\c{c}}ois Glineur.
+\newblock Smooth strongly convex interpolation and exact worst-case performance
+  of first-order methods.
+\newblock \emph{Mathematical Programming}, 161\penalty0 (1--2):\penalty0
+  307--345, 2017.
+\newblock \doi{10.1007/s10107-016-1009-3}.
+
+\bibitem[Ye and Liu(2026)]{yl}
+Yuhan Ye and Kaizhao Liu.
+\newblock Silver rate is (almost) optimal for gradient descent.
+\newblock \emph{arXiv preprint arXiv:2609.09152v3}, 2026.
+
+\bibitem[Zhang and Jiang(2026)]{zj}
+Zihan Zhang and Rujun Jiang.
+\newblock Accelerated gradient descent by concatenation of stepsize schedules.
+\newblock \emph{SIAM Journal on Optimization}, 36\penalty0 (2):\penalty0
+  1182--1210, 2026.
+\newblock \doi{10.1137/25M173898X}.
+
+\end{thebibliography}

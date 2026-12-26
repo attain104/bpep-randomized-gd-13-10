@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this preprint, exact rational certificates, verifiers, or Lean 4 library, please cite it as below."
+type: article
+title: "Breaking the Silver Rate to 13/10 via Cross-Branch Block-Level Coupled PEP and Deterministic-Horizon Randomized Gradient Descent"
+authors:
+  - family-names: "Zhang"
+    given-names: "Aitian"
+    affiliation: "School of Computer Science and Technology, Tongji University, Shanghai, China"
+version: "1.0.0"
+date-released: "2026-12-27"
+license: "CC-BY-4.0"
+keywords:
+  - "gradient descent"
+  - "silver stepsize schedule"
+  - "randomized stepsizes"
+  - "performance estimation problem"
+  - "semidefinite programming"
+  - "exact rational certificates"
+  - "Lean 4"
+  - "smooth convex optimization"

@@ -1,0 +1,15 @@
+# Build & cache artifacts
+lean/.lake/
+**/__pycache__/
+*.pyc
+paper/*.aux
+paper/*.out
+paper/*.log
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
+.DS_Store
+Thumbs.db
+release_preprint/*.zip
+release_preprint/*.tar.gz
+release_preprint/*.pdf

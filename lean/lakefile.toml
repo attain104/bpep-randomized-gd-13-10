@@ -1,0 +1,6 @@
+name = "BpepGd"
+version = "1.0.0"
+defaultTargets = ["BpepGd"]
+
+[[lean_lib]]
+name = "BpepGd"
