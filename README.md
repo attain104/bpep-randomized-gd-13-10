@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25663577.svg)](https://doi.org/10.5281/zenodo.25663577)
 
-**Author:** Aitian Zhang (School of Computer Science and Technology, Tongji University, Shanghai, China)  
+**Author:** Aitian Zhang ([ORCID: 0009-0004-9968-8868](https://orcid.org/0009-0004-9968-8868), School of Computer Science and Technology, Tongji University, Shanghai, China)  
 **Date:** December 27, 2026 (v1.0.1)  
 **Zenodo Preprint Concept DOI (always resolves to latest version):** https://doi.org/10.5281/zenodo.25663577 (v1.0.1 DOI: https://doi.org/10.5281/zenodo.25680336; v1.0.0 DOI: https://doi.org/10.5281/zenodo.25663578)  
 **Optimization Online:** Submitted (`Pending Review`, EPrint ID `38958`)  
