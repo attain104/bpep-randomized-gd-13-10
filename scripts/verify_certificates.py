@@ -4,9 +4,9 @@
 Uses ONLY Python stdlib: json, fractions.Fraction, pathlib.
 Hardened against `python -O` (uses explicit RuntimeError checks instead of assert).
 
-Independently verifies all three world-record B-PEP randomized GD certificates:
+Independently verifies all three certified B-PEP randomized GD certificates:
   1. 4-BLOCK COMB       (p = 129/100,  4 positively rational-weighted squares)
-  2. 5-BLOCK SWAP-SYM   (p =  32/25,   6 positively rational-weighted squares, exact deterministic horizon T)
+  2. 5-BLOCK SWAP-SYM   (p =  32/25,   6 positively rational-weighted squares, deterministic N(M))
   3. 8-BLOCK COMB       (p =  13/10,  10 positively rational-weighted squares)
 """
 import json
@@ -41,21 +41,21 @@ def reject_float(s):
     raise RuntimeError(f"Floating-point literal disallowed in certificate JSON: {s}")
 
 
-def fmt_dec(q, digits=8):
-    """Exact decimal truncation of Fraction q using integer arithmetic only."""
-    sign = "-" if q < 0 else ""
-    aq = -q if q < 0 else q
+def fmt_dec_ceil(q, digits=8):
+    """Exact upward-rounded decimal upper bound of nonnegative Fraction q using integer arithmetic only."""
+    check(q >= 0, f"fmt_dec_ceil expects nonnegative q, got {q}")
     scale = 10 ** digits
-    scaled = (aq.numerator * scale) // aq.denominator
+    scaled = (q.numerator * scale + q.denominator - 1) // q.denominator
     whole = scaled // scale
     frac = scaled % scale
-    return f"{sign}{whole}.{frac:0{digits}d}"
+    return f"{whole}.{frac:0{digits}d}"
 
 
 def verify_cert(cert, expected):
     name = cert["name"]
     p_num = int(cert["p_num"])
     p_den = int(cert["p_den"])
+    check(p_den > 0 and p_num > p_den, f"{name}: invalid exponent {p_num}/{p_den}")
     check((p_num, p_den) == expected["p"], f"{name}: unexpected exponent {(p_num, p_den)}")
     M0 = Q(cert["M0"])
     edges = [(int(p), int(c), Q(u), Q(mc)) for p, c, u, mc in cert["edges"]]
@@ -71,10 +71,12 @@ def verify_cert(cert, expected):
     # 1. Tree structure & strict positivity of all masses, connectors, probabilities
     edge_of = {c: (p, u, mc) for p, c, u, mc in edges}
     parent_of = {c: p for p, c, u, mc in edges}
-    check(set(edge_of.keys()) == set(range(1, N_nodes)), "Node IDs must be 1..N_sub")
+    check(N_sub > 0 and set(edge_of.keys()) == set(range(1, N_nodes)), "Node IDs must be 1..N_sub")
+    check(all(0 <= p < c for p, c, _, _ in edges), "Edges must satisfy topological order 0 <= parent < child")
     Ms = [M0] + [edge_of[c][2] for c in range(1, N_nodes)]
     check(all(Q(0) < mc < Q(1) for mc in Ms), "All relative masses must lie in (0, 1)")
     check(all(u > Q(0) for _, _, u, _ in edges), "All connectors u_c must be strictly positive")
+    check(all(0 < lf < N_nodes for lf in leaves), "Leaf IDs must lie in 1..N_sub")
     check(all(w > Q(0) for w in leaf_probs.values()) and sum(leaf_probs.values()) == Q(1), "Invalid leaf_probs")
     parents_set = set(parent_of.values())
     check(leaves.isdisjoint(parents_set), "Leaves must have no outgoing edges")
@@ -85,8 +87,11 @@ def verify_cert(cert, expected):
     t_rel = [Q(0)] * N_nodes
     for lf, wk in leaf_probs.items():
         path = []
+        visited = set()
         cur = lf
         while cur != 0:
+            check(cur not in visited and cur in parent_of, f"Malformed or cyclic path from leaf {lf}")
+            visited.add(cur)
             path.append(cur)
             cur = parent_of[cur]
         path.reverse()
@@ -233,13 +238,14 @@ def verify_cert(cert, expected):
     M_base = (m_min.denominator + m_min.numerator - 1) // m_min.numerator
     check(m_min * M_base >= Q(1) and m_min * (M_base - 1) < Q(1), "M_base definition failed")
     K_q = Q(expected["K"])
+    check(K_q > Q(0), "K must be strictly positive")
     for k in range(1, M_base):
         # Verify (k + 1) <= K_q * k^(p_den / p_num)  <=>  (k + 1)^p_num <= K_q^p_num * k^p_den
         check(Q(k + 1) ** p_num <= (K_q ** p_num) * (Q(k) ** p_den), f"K bound failed at k={k}")
 
     print(f"[PASS 100% EXACT Q] {name}")
-    print(f"  Exponent p = {p_num}/{p_den} ({fmt_dec(Q(p_num, p_den), 6)})  |  Exact cost UB < 1: {fmt_dec(cost_ub, 8)}")
-    print(f"  Full S = {m}x{m}, rank = {m_sub} positively rational-weighted squares, D_j > 0: {[fmt_dec(d, 6) for d in D]}")
+    print(f"  Exponent p = {p_num}/{p_den} ({fmt_dec_ceil(Q(p_num, p_den), 6)})  |  Exact cost UB < 1: {fmt_dec_ceil(cost_ub, 8)}")
+    print(f"  Full S = {m}x{m}, rank = {m_sub} positively rational-weighted squares, D_j > 0: {[fmt_dec_ceil(d, 6) for d in D]}")
     print(f"  Leaf grad diags: { {lf: str(S[N_sub+lf][N_sub+lf]) for lf in sorted(leaves)} }")
     print(f"  Deterministic horizon: {det_horizon}  |  M_base = {M_base}  |  Verified K = {K_q}")
 

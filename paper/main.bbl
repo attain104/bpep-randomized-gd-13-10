@@ -15,7 +15,7 @@ Jason~M. Altschuler and Pablo~A. Parrilo.
 
 \bibitem[Altschuler and Parrilo(2025{\natexlab{b}})]{ap2}
 Jason~M. Altschuler and Pablo~A. Parrilo.
-\newblock Acceleration by stepsize hedging: {Silver Stepsize Schedule} for
+\newblock Acceleration by stepsize hedging {II}: {Silver} stepsize schedule for
   smooth convex optimization.
 \newblock \emph{Mathematical Programming}, 213\penalty0 (1--2):\penalty0
   1105--1118, 2025{\natexlab{b}}.
@@ -32,7 +32,6 @@ Jason~M. Altschuler and Pablo~A. Parrilo.
 Maxim Divilkovskiy.
 \newblock Adaptive gradient descent breaks the silver rate.
 \newblock \emph{arXiv preprint arXiv:2612.38130}, December 2026.
-\newblock URL \url{https://arxiv.org/abs/2612.38130}.
 
 \bibitem[Drori and Teboulle(2014)]{dt}
 Yoel Drori and Marc Teboulle.
@@ -74,13 +73,13 @@ Yechan Jeong and Youngjoon Hong.
 \newblock \emph{arXiv preprint arXiv:2611.30100v2}, 2026.
 
 \bibitem[Jung et~al.(2026)Jung, Cho, and Yun]{jcy}
-Minhak Jung, Hanseul Cho, and Chulhee Yun.
+Minchan Jung, Hanseul Cho, and Chulhee Yun.
 \newblock Stronger lower bounds for (non-)anytime acceleration of gradient
   descent.
 \newblock \emph{arXiv preprint arXiv:2609.04032v2}, 2026.
 
 \bibitem[Ma and Chen(2026)]{mc}
-Jun Ma and Yuxin Chen.
+Jianhao Ma and Yuxin Chen.
 \newblock A lower bound for stepsize-based acceleration of gradient descent.
 \newblock \emph{arXiv preprint arXiv:2608.10418v1}, 2026.
 
@@ -105,7 +104,7 @@ Yuhan Ye and Kaizhao Liu.
 \newblock \emph{arXiv preprint arXiv:2609.09152v3}, 2026.
 
 \bibitem[Zhang and Jiang(2026)]{zj}
-Zihan Zhang and Rujun Jiang.
+Zehao Zhang and Rujun Jiang.
 \newblock Accelerated gradient descent by concatenation of stepsize schedules.
 \newblock \emph{SIAM Journal on Optimization}, 36\penalty0 (2):\penalty0
   1182--1210, 2026.

@@ -88,10 +88,10 @@ def make_fig1():
     ax2.annotate("", xy=(3.86, 4.78), xytext=(2.02, 5.36), arrowprops=dict(arrowstyle="->", lw=1.1, color="#333"))
     ax2.text(2.45, 4.62, "w = 0.216", fontsize=7.2, color="#444", ha="center")
     ax2.annotate("", xy=(7.66, 4.72), xytext=(5.44, 4.72), arrowprops=dict(arrowstyle="->", lw=1.1, color="#333"))
-    # Ghost cross-branch interpolation arrow
+    # Ghost cross-branch interpolation arrow (between leaves, I_block couples Leaf 1 <-> Leaf 3)
     ax2.annotate("", xy=(8.05, 5.15), xytext=(6.02, 6.18),
                  arrowprops=dict(arrowstyle="<->", lw=1.1, ls="--", color="#d62728"))
-    ax2.text(7.72, 6.15, "ghost-branch\nI_block & I_sup", fontsize=7.0, color="#d62728", ha="center")
+    ax2.text(7.72, 6.15, "ghost-branch\nI_block", fontsize=7.0, color="#d62728", ha="center")
 
     # Bottom half: 5-Block Swap-Sym (p=32/25, deterministic T!)
     ax2.text(0.10, 3.62, "5-Block Swap-Sym (p = 32/25, exact det. T)", fontsize=8.4, fontweight="bold", color="#1b7a1b")
@@ -139,7 +139,7 @@ def make_fig2():
     Ms_ref = np.array([200.0, 1000.0, 5000.0, 25000.0, 100000.0])
     ax1.axhline(1.0, color="#555555", linestyle="--", linewidth=1.1, label=r"Silver slope $M^{1/s}$ (flat ref)")
     ax1.set_xscale("log")
-    ax1.set_xlabel(r"Block Mass $M$ (up to $10^5$, $N \approx 12{,}800$ steps)")
+    ax1.set_xlabel(r"Block Mass $M$ (up to $10^5$, $N \approx 12{,}800$ observations)")
     ax1.set_ylabel(r"Relative Work $[N(M)/M^{1/s}]$ (norm. at $M=10^3$)")
     ax1.set_title(r"(a) Empirical Work Scaling vs. Silver $M^{1/s}$", pad=8)
     ax1.grid(True, which="both", linestyle=":", alpha=0.35)
@@ -156,7 +156,7 @@ def make_fig2():
     ax2.loglog(Ts, [r["8block_13_10"]["theo_ub"] for r in brows], color="#d62728", ls=":", lw=1.2, label="8-Block 13/10 (Thm. UB)")
 
     ax2.set_xlabel(r"Iteration Budget $T$")
-    ax2.set_ylabel(r"Worst-Case 1D Kink Gap $\max_\delta \mathbb{E}[f_\delta(x_T)-f^\star]$")
+    ax2.set_ylabel("Max Empirical Gap\n(45 1D Huber Thresholds)")
     ax2.set_title("(b) End-to-End Fixed-Budget Real Convex Runs", pad=8)
     ax2.grid(True, which="both", linestyle=":", alpha=0.35)
     ax2.legend(frameon=False, loc="lower left", fontsize=7.4)

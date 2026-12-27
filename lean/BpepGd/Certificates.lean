@@ -2,7 +2,7 @@ import BpepGd.AlgebraCore
 import BpepGd.InductionRate
 
 /-!
-# BpepGd.Certificates — Pure-Kernel Verification of All 3 World-Record B-PEP Certificates
+# BpepGd.Certificates — Pure-Kernel Verification of All 3 Certified B-PEP Certificates
 
 Verified directly by the Lean 4.37.1 kernel (`by decide`, ZERO `native_decide`, ZERO `sorry`,
 ZERO custom axioms, ZERO floating-point arithmetic):
@@ -69,6 +69,10 @@ def insertInt (x : Int) : List Int → List Int
 def sortInts : List Int → List Int
   | [] => []
   | x :: xs => insertInt x (sortInts xs)
+
+def noDupsNat : List Nat → Bool
+  | [] => true
+  | x :: xs => !(xs.contains x) && noDupsNat xs
 
 /-- Pure O(1) basis entries: `ey i r` for `y_i - y_0` and `eg i r` for `g_i`. -/
 def eyVal (i r : Nat) : Int :=
@@ -219,14 +223,17 @@ def verifyCert (c : RawCert) : Bool :=
   let leaves := c.leafProbs.map Prod.fst
   let parents := c.edges.map Prod.fst
   let children := c.edges.map (fun e => e.2.1)
-  let okNodes := children == (List.range nSub).map (· + 1)
+  let okNodes := (nSub > 0) && (children == (List.range nSub).map (· + 1)) &&
+                 c.edges.all (fun e => e.1 < e.2.1)
   let masses : List Int := c.m0 :: c.edges.map (fun e => e.2.2.2)
   let okMasses := masses.all (fun x => 0 < x && x < pScale)
   let okUs := c.edges.all (fun e => 0 < e.2.2.1)
   let okProbs := c.leafProbs.all (fun p => 0 < p.2) &&
                  (c.leafProbs.foldl (fun acc p => acc + p.2) 0 == pScale)
-  let okLeavesDisjoint := leaves.all (fun lf => !(parents.contains lf))
-  let okScale := c.dMu > 0 && c.sToB > 0 && c.kDen > 0
+  let okLeavesDisjoint := noDupsNat leaves &&
+                          leaves.all (fun lf => 0 < lf && lf < nNodes && !(parents.contains lf))
+  let okScale := (c.pDen > 0) && (c.pNum > c.pDen) &&
+                 (c.dMu > 0) && (c.sToB > 0) && (c.kNum > 0) && (c.kDen > 0)
 
   let leafPaths : List (Nat × Int × List Nat) :=
     c.leafProbs.map (fun (lf, wk) => (lf, wk, pathToRoot c.edges nNodes lf))

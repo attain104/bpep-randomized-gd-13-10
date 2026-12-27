@@ -136,59 +136,62 @@ def SwapTree.obsCount : SwapTree → Nat
   | .branchA t0 t1 t2 => t0.obsCount + t1.obsCount + t2.obsCount
   | .branchB t0 t2 t1 => t0.obsCount + t2.obsCount + t1.obsCount
 
-/-- Valid Swap-Sym tree predicate (Branch A uses `(c0, c1, c2)`, Branch B swaps to `(c0, c2, c1)`). -/
-inductive ValidSwapTree (Mbase : Nat) (baseCount c0 c1 c2 : Nat → Nat) : Nat → SwapTree → Prop
-  | base {m : Nat} (hm : m < Mbase) :
-      ValidSwapTree Mbase baseCount c0 c1 c2 m (.leaf (baseCount m))
-  | chooseA {m : Nat} (hm : Mbase ≤ m) {t0 t1 t2 : SwapTree} :
-      ValidSwapTree Mbase baseCount c0 c1 c2 (c0 m) t0 →
-      ValidSwapTree Mbase baseCount c0 c1 c2 (c1 m) t1 →
-      ValidSwapTree Mbase baseCount c0 c1 c2 (c2 m) t2 →
-      ValidSwapTree Mbase baseCount c0 c1 c2 m (.branchA t0 t1 t2)
-  | chooseB {m : Nat} (hm : Mbase ≤ m) {t0 t2 t1 : SwapTree} :
-      ValidSwapTree Mbase baseCount c0 c1 c2 (c0 m) t0 →
-      ValidSwapTree Mbase baseCount c0 c1 c2 (c2 m) t2 →
-      ValidSwapTree Mbase baseCount c0 c1 c2 (c1 m) t1 →
-      ValidSwapTree Mbase baseCount c0 c1 c2 m (.branchB t0 t2 t1)
+/-- Valid Swap-Sym tree predicate over an arbitrary mass index type `α` (e.g. `ℝ` or `Nat`).
+Branch A uses `(c0, c1, c2)`, Branch B swaps to `(c0, c2, c1)`. -/
+inductive ValidSwapTree {α : Type} (isBase : α → Prop) (baseCount : α → Nat)
+    (c0 c1 c2 : α → α) : α → SwapTree → Prop
+  | base {m : α} (hm : isBase m) :
+      ValidSwapTree isBase baseCount c0 c1 c2 m (.leaf (baseCount m))
+  | chooseA {m : α} (hm : ¬ isBase m) {t0 t1 t2 : SwapTree} :
+      ValidSwapTree isBase baseCount c0 c1 c2 (c0 m) t0 →
+      ValidSwapTree isBase baseCount c0 c1 c2 (c1 m) t1 →
+      ValidSwapTree isBase baseCount c0 c1 c2 (c2 m) t2 →
+      ValidSwapTree isBase baseCount c0 c1 c2 m (.branchA t0 t1 t2)
+  | chooseB {m : α} (hm : ¬ isBase m) {t0 t2 t1 : SwapTree} :
+      ValidSwapTree isBase baseCount c0 c1 c2 (c0 m) t0 →
+      ValidSwapTree isBase baseCount c0 c1 c2 (c2 m) t2 →
+      ValidSwapTree isBase baseCount c0 c1 c2 (c1 m) t1 →
+      ValidSwapTree isBase baseCount c0 c1 c2 m (.branchB t0 t2 t1)
 
 /--
 **Theorem 7 (Swap-Sym Deterministic Horizon Invariance — Zero Rejection Sampling).**
-Any two valid Swap-Sym execution trees `t, t'` for the same mass `m` have the
+Over any mass index type `α` (including real-valued masses `M ≥ 1` with `isBase M := M < M_base`),
+any two valid Swap-Sym execution trees `t, t'` for the same mass `m` have the
 EXACT SAME total observation count `t.obsCount = t'.obsCount`, independent of all random
 branch coin flips!
 -/
 theorem swapsym_deterministic_horizon
-    (Mbase : Nat) (baseCount c0 c1 c2 : Nat → Nat) :
-    ∀ {m : Nat} {t t' : SwapTree},
-      ValidSwapTree Mbase baseCount c0 c1 c2 m t →
-      ValidSwapTree Mbase baseCount c0 c1 c2 m t' →
+    {α : Type} (isBase : α → Prop) (baseCount : α → Nat) (c0 c1 c2 : α → α) :
+    ∀ {m : α} {t t' : SwapTree},
+      ValidSwapTree isBase baseCount c0 c1 c2 m t →
+      ValidSwapTree isBase baseCount c0 c1 c2 m t' →
       t.obsCount = t'.obsCount
   | _, _, _, .base _, .base _ => rfl
-  | _, _, _, .base hm1, .chooseA hm2 _ _ _ => absurd hm1 (Nat.not_lt.mpr hm2)
-  | _, _, _, .base hm1, .chooseB hm2 _ _ _ => absurd hm1 (Nat.not_lt.mpr hm2)
-  | _, _, _, .chooseA hm1 _ _ _, .base hm2 => absurd hm2 (Nat.not_lt.mpr hm1)
-  | _, _, _, .chooseB hm1 _ _ _, .base hm2 => absurd hm2 (Nat.not_lt.mpr hm1)
+  | _, _, _, .base hm1, .chooseA hm2 _ _ _ => absurd hm1 hm2
+  | _, _, _, .base hm1, .chooseB hm2 _ _ _ => absurd hm1 hm2
+  | _, _, _, .chooseA hm1 _ _ _, .base hm2 => absurd hm2 hm1
+  | _, _, _, .chooseB hm1 _ _ _, .base hm2 => absurd hm2 hm1
   | _, _, _, .chooseA _ h0 h1 h2, .chooseA _ h0' h1' h2' => by
       simp only [SwapTree.obsCount]
-      rw [swapsym_deterministic_horizon Mbase baseCount c0 c1 c2 h0 h0',
-          swapsym_deterministic_horizon Mbase baseCount c0 c1 c2 h1 h1',
-          swapsym_deterministic_horizon Mbase baseCount c0 c1 c2 h2 h2']
+      rw [swapsym_deterministic_horizon isBase baseCount c0 c1 c2 h0 h0',
+          swapsym_deterministic_horizon isBase baseCount c0 c1 c2 h1 h1',
+          swapsym_deterministic_horizon isBase baseCount c0 c1 c2 h2 h2']
   | _, _, _, .chooseB _ h0 h2 h1, .chooseB _ h0' h2' h1' => by
       simp only [SwapTree.obsCount]
-      rw [swapsym_deterministic_horizon Mbase baseCount c0 c1 c2 h0 h0',
-          swapsym_deterministic_horizon Mbase baseCount c0 c1 c2 h2 h2',
-          swapsym_deterministic_horizon Mbase baseCount c0 c1 c2 h1 h1']
+      rw [swapsym_deterministic_horizon isBase baseCount c0 c1 c2 h0 h0',
+          swapsym_deterministic_horizon isBase baseCount c0 c1 c2 h2 h2',
+          swapsym_deterministic_horizon isBase baseCount c0 c1 c2 h1 h1']
   | _, _, _, .chooseA _ h0 h1 h2, .chooseB _ h0' h2' h1' => by
       simp only [SwapTree.obsCount]
-      rw [swapsym_deterministic_horizon Mbase baseCount c0 c1 c2 h0 h0',
-          swapsym_deterministic_horizon Mbase baseCount c0 c1 c2 h1 h1',
-          swapsym_deterministic_horizon Mbase baseCount c0 c1 c2 h2 h2']
+      rw [swapsym_deterministic_horizon isBase baseCount c0 c1 c2 h0 h0',
+          swapsym_deterministic_horizon isBase baseCount c0 c1 c2 h1 h1',
+          swapsym_deterministic_horizon isBase baseCount c0 c1 c2 h2 h2']
       omega
   | _, _, _, .chooseB _ h0 h2 h1, .chooseA _ h0' h1' h2' => by
       simp only [SwapTree.obsCount]
-      rw [swapsym_deterministic_horizon Mbase baseCount c0 c1 c2 h0 h0',
-          swapsym_deterministic_horizon Mbase baseCount c0 c1 c2 h2 h2',
-          swapsym_deterministic_horizon Mbase baseCount c0 c1 c2 h1 h1']
+      rw [swapsym_deterministic_horizon isBase baseCount c0 c1 c2 h0 h0',
+          swapsym_deterministic_horizon isBase baseCount c0 c1 c2 h2 h2',
+          swapsym_deterministic_horizon isBase baseCount c0 c1 c2 h1 h1']
       omega
 
 /--

@@ -25,6 +25,10 @@ def check(cond, msg):
         raise RuntimeError(f"RAW VERIFICATION FAILED: {msg}")
 
 
+def reject_float(s):
+    raise RuntimeError(f"Floating-point literal disallowed in certificate JSON: {s}")
+
+
 def dot(u, v):
     return sum(a * b for a, b in zip(u, v))
 
@@ -94,6 +98,7 @@ def extract_ldlt_from_cert(cert):
     edges = [(int(p), int(c), Q(u), Q(mc)) for p, c, u, mc in cert["edges"]]
     leaf_probs = {int(k): Q(v) for k, v in cert["leaf_probs"].items()}
     mu = [Q(x) for x in cert["mu"]]
+    check(all(x >= Q(0) for x in mu), "Found negative multiplier in raw verifier")
     N_sub = len(edges)
     N_nodes = 1 + N_sub
     m = 2 * N_sub + 1
@@ -199,6 +204,7 @@ def test_cert_raw(cert, M_scale, mode):
     edges = [(int(p), int(c), Q(u), Q(mc)) for p, c, u, mc in cert["edges"]]
     leaf_probs = {int(k): Q(v) for k, v in cert["leaf_probs"].items()}
     mu = [Q(x) for x in cert["mu"]]
+    check(all(x >= Q(0) for x in mu), "Found negative multiplier in raw verifier")
     N_sub = len(edges)
     N_nodes = 1 + N_sub
     leaves = set(leaf_probs.keys())
@@ -368,7 +374,7 @@ def test_cert_raw(cert, M_scale, mode):
 
 if __name__ == "__main__":
     certs_path = Path(__file__).resolve().parent.parent / "certificates" / "certs_exact.json"
-    certs = json.loads(certs_path.read_text(encoding="utf-8"))
+    certs = json.loads(certs_path.read_text(encoding="utf-8"), parse_float=reject_float)
     scales = [Q(25), Q(137, 3), Q(1000, 7)]
     modes = ["smooth_convex_quad", "arbitrary_nonconvex_algebraic"]
     total_tests = 0
