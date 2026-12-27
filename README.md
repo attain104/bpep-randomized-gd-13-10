@@ -1,7 +1,10 @@
 # Breaking the Silver Rate to 13/10 via Cross-Branch Block-Level Coupled PEP (B-PEP)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25663578.svg)](https://doi.org/10.5281/zenodo.25663578)
+
 **Author:** Aitian Zhang (School of Computer Science and Technology, Tongji University, Shanghai, China)  
 **Date:** December 27, 2026  
+**Zenodo Preprint DOI (v1.0.0):** https://doi.org/10.5281/zenodo.25663578 (Concept DOI: https://doi.org/10.5281/zenodo.25663577)  
 **License:** CC BY 4.0 (manuscript, figures, data) / MIT (Python & Lean 4 code)
 
 ## Overview

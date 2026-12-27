@@ -7,7 +7,9 @@ authors:
     given-names: "Aitian"
     affiliation: "School of Computer Science and Technology, Tongji University, Shanghai, China"
 version: "1.0.0"
+doi: "10.5281/zenodo.25663578"
 date-released: "2026-12-27"
+url: "https://github.com/attain104/bpep-randomized-gd-13-10"
 license: "CC-BY-4.0"
 keywords:
   - "gradient descent"
