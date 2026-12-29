@@ -1,4 +1,4 @@
-\begin{thebibliography}{16}
+\begin{thebibliography}{15}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -21,17 +21,19 @@ Jason~M. Altschuler and Pablo~A. Parrilo.
   1105--1118, 2025{\natexlab{b}}.
 \newblock \doi{10.1007/s10107-024-02164-2}.
 
-\bibitem[Altschuler and Parrilo(2025{\natexlab{c}})]{apr}
+\bibitem[Altschuler and Parrilo(2026)]{apr}
 Jason~M. Altschuler and Pablo~A. Parrilo.
 \newblock Acceleration by random stepsizes: Hedging, equalization, and the
   arcsine stepsize schedule.
-\newblock \emph{Foundations of Computational Mathematics}, 2025{\natexlab{c}}.
-\newblock In press; arXiv:2412.05790v2.
+\newblock \emph{Foundations of Computational Mathematics}, 2026.
+\newblock URL \url{https://arxiv.org/abs/2412.05790}.
+\newblock To appear; arXiv:2412.05790v2.
 
 \bibitem[Divilkovskiy(2026)]{divilkovskiy26}
 Maxim Divilkovskiy.
 \newblock Adaptive gradient descent breaks the silver rate.
 \newblock \emph{arXiv preprint arXiv:2612.38130}, December 2026.
+\newblock \doi{10.48550/arXiv.2612.38130}.
 
 \bibitem[Drori and Teboulle(2014)]{dt}
 Yoel Drori and Marc Teboulle.
@@ -48,16 +50,12 @@ Benjamin Grimmer.
   2588--2608, 2024.
 \newblock \doi{10.1137/23M1588408}.
 
-\bibitem[Grimmer et~al.(2023)Grimmer, Shu, and Wang]{gswlong}
-Benjamin Grimmer, Kevin Shu, and Alex~L. Wang.
-\newblock Accelerated gradient descent via long steps.
-\newblock \emph{arXiv preprint arXiv:2309.09961v2}, 2023.
-
 \bibitem[Grimmer et~al.(2025{\natexlab{a}})Grimmer, Shu, and Wang]{gsw}
 Benjamin Grimmer, Kevin Shu, and Alex~L. Wang.
 \newblock Composing optimized stepsize schedules for gradient descent.
 \newblock \emph{Mathematics of Operations Research}, 2025{\natexlab{a}}.
-\newblock In press; arXiv:2410.16249v2.
+\newblock URL \url{https://arxiv.org/abs/2410.16249}.
+\newblock Accepted / online first; arXiv:2410.16249v2.
 
 \bibitem[Grimmer et~al.(2025{\natexlab{b}})Grimmer, Shu, and Wang]{gswgap}
 Benjamin Grimmer, Kevin Shu, and Alex~L. Wang.
@@ -66,22 +64,27 @@ Benjamin Grimmer, Kevin Shu, and Alex~L. Wang.
 \newblock \emph{INFORMS Journal on Optimization}, 7\penalty0 (2):\penalty0
   156--169, 2025{\natexlab{b}}.
 \newblock \doi{10.1287/ijoo.2024.0057}.
+\newblock Earlier preprint: arXiv:2309.09961v2, titled ``Accelerated gradient
+  descent via long steps''.
 
 \bibitem[Jeong and Hong(2026)]{jh}
 Yechan Jeong and Youngjoon Hong.
 \newblock Silver rate is sharp for gradient descent.
 \newblock \emph{arXiv preprint arXiv:2611.30100v2}, 2026.
+\newblock \doi{10.48550/arXiv.2611.30100}.
 
 \bibitem[Jung et~al.(2026)Jung, Cho, and Yun]{jcy}
 Minchan Jung, Hanseul Cho, and Chulhee Yun.
 \newblock Stronger lower bounds for (non-)anytime acceleration of gradient
   descent.
 \newblock \emph{arXiv preprint arXiv:2609.04032v2}, 2026.
+\newblock \doi{10.48550/arXiv.2609.04032}.
 
 \bibitem[Ma and Chen(2026)]{mc}
 Jianhao Ma and Yuxin Chen.
 \newblock A lower bound for stepsize-based acceleration of gradient descent.
 \newblock \emph{arXiv preprint arXiv:2608.10418v1}, 2026.
+\newblock \doi{10.48550/arXiv.2608.10418}.
 
 \bibitem[Nesterov(1983)]{nesterov83}
 Yu.~E. Nesterov.
@@ -89,6 +92,8 @@ Yu.~E. Nesterov.
   rate {$O(1/k^2)$}.
 \newblock \emph{Doklady Akademii Nauk SSSR}, 269\penalty0 (3):\penalty0
   543--547, 1983.
+\newblock URL \url{https://www.mathnet.ru/eng/dan46009}.
+\newblock English transl.: \emph{Soviet Math. Dokl.} 27(2):372--376, 1983.
 
 \bibitem[Taylor et~al.(2017)Taylor, Hendrickx, and Glineur]{thg}
 Adrien~B. Taylor, Julien~M. Hendrickx, and Fran{\c{c}}ois Glineur.
@@ -102,6 +107,7 @@ Adrien~B. Taylor, Julien~M. Hendrickx, and Fran{\c{c}}ois Glineur.
 Yuhan Ye and Kaizhao Liu.
 \newblock Silver rate is (almost) optimal for gradient descent.
 \newblock \emph{arXiv preprint arXiv:2609.09152v3}, 2026.
+\newblock \doi{10.48550/arXiv.2609.09152}.
 
 \bibitem[Zhang and Jiang(2026)]{zj}
 Zehao Zhang and Rujun Jiang.
